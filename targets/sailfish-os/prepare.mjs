@@ -62,6 +62,7 @@ const args = [path.join(npmCore, 'scripts/build-gea-vite-geatsc.mjs'),
   '--app-dir', appDir, '--entry', config.entry, '--out-dir', generated,
   '--geatsc-bin', path.join(resolvePackage('@geastack/compiler'), 'dist/cli.js'),
   '--geatsc-gea-plugin', path.join(resolvePackage('@geastack/geatsc-plugin-gea'), 'dist/index.js'),
+  '--gea-replace-renderers',
   '--font-viewport-width', '410', '--font-viewport-height', '502',
   ...density.fontRatios.flatMap((ratio) => ['--font-device-pixel-ratio', String(ratio)]),
   '--runtime-ttf-fonts']
@@ -122,7 +123,7 @@ const cxx = cxxSources({ ...sourcesEnv, GEA_DESKTOP_WEBSOCKET_CURL: '1' })
   .filter((s) => !isLegacyGeaosPath(s) && !/\/(?:host\/camera|runtime|services\/[a-z_]+)\.cpp$/.test(s))
   .map(rel)
 if (!cxx.some((s) => s.endsWith('/host/websocket_curl.cpp'))) throw new Error('framework does not provide the native Linux WebSocket transport')
-for (const name of ['display', 'audio', 'memory', 'network', 'sensors', 'storage', 'storage_bridge', 'timers', 'keyboard', 'main']) cxx.push(`platform/main/sailfish_${name}.cpp`)
+for (const name of ['display', 'audio', 'memory', 'network', 'sensors', 'storage', 'timers', 'keyboard', 'main']) cxx.push(`platform/main/sailfish_${name}.cpp`)
 if (geaosBuild) {
   if (typeof geaosCxxSources === 'function') cxx.push(...geaosCxxSources(sourcesEnv).map(rel))
   cxx.push('platform/main/sailfish_app_platform.cpp')
